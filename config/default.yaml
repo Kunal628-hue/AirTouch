@@ -1,0 +1,30 @@
+capture:
+  device_index: 0
+  resolution: [640, 480]
+  target_fps: 30
+  adaptive_fps: true
+  cpu_throttle_threshold: 80.0       # Throttle target FPS when CPU load exceeds this %
+  min_fps: 10                         # Minimum FPS we will throttle down to
+
+tracking:
+  max_hands: 2
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.6
+
+gestures:
+  pinch_click_threshold: 0.05        # Normalized Euclidean distance
+  drag_dwell_frames: 8
+  scroll_speed_scale: 3.0
+  palm_open_spread_threshold: 0.12
+
+actions:
+  cursor_smoothing_factor: 0.4       # Factor between 0 (raw) and 1 (fully smoothed)
+  click_cooldown_ms: 300
+
+calibration:
+  x_min: 0.15
+  x_max: 0.85
+  y_min: 0.15
+  y_max: 0.85
+  screen_width: 1920
+  screen_height: 1080

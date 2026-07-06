@@ -1,0 +1,10 @@
+profile_name: "presentation"
+bindings:
+  POINT: "move_cursor"
+  PINCH: "click"
+  RIGHT_CLICK: "right_click"
+  FIST: "drag"
+  PINCH_HOLD: "drag"
+  TWO_FINGER_SCROLL: "scroll"
+  SWIPE_LEFT: "key:right"
+  SWIPE_RIGHT: "key:left"

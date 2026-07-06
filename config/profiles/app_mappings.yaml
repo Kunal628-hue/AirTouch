@@ -1,0 +1,5 @@
+app_mappings:
+  "Keynote": "presentation"
+  "Microsoft PowerPoint": "presentation"
+  "POWERPNT.EXE": "presentation"
+  "powerpnt.exe": "presentation"

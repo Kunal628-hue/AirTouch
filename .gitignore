@@ -142,3 +142,11 @@ cython_debug/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# AirTouch runtime data (user-specific, never commit)
+config/calibration.yaml
+config/privacy_ledger.jsonl
+
+# Secrets / environment
+.env
+*.secret

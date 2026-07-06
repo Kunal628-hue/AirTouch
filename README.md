@@ -38,3 +38,31 @@ Run the core engine:
 ```bash
 python -m core.main
 ```
+
+## Local Event Stream (Plugin Seam)
+
+AirTouch broadcasts all recognized gesture events in real-time to a local WebSocket server. Third-party plugins and developers can build custom automations by subscribing to this stream.
+
+### Server Connection
+- **Protocol**: `ws://`
+- **Host**: `127.0.0.1` (Strictly bounded; external connections are rejected for security)
+- **Port**: `8765`
+
+### Event Schema
+Broadcasted messages are JSON payloads in the following format:
+
+```json
+{
+  "event": "gesture",
+  "type": "POINT",
+  "timestamp": 1783335785.123,
+  "cursor_pos": [960, 540]
+}
+```
+
+#### Fields
+- `event`: (string) Type of WebSocket event (always `"gesture"`).
+- `type`: (string) The recognized gesture state (`"POINT"`, `"PINCH"`, `"RIGHT_CLICK"`, `"TWO_FINGER_SCROLL"`, `"FIST"`, `"NONE"`, or custom macro names).
+- `timestamp`: (float) Epoch seconds when the frame was processed.
+- `cursor_pos`: (array of 2 ints, or `null`) Calculated [X, Y] coordinates on the display monitor.
+

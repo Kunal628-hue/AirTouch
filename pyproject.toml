@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airtouch"
+version = "0.1.0"
+description = "In-Air Gesture Control System for macOS & Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Kunal Singhi" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "opencv-python>=4.8.0",
+    "mediapipe>=0.10.0",
+    "pyautogui>=0.9.54",
+    "pyyaml>=6.0",
+    "numpy>=1.24.0",
+    "psutil>=5.9.0",
+    "pystray>=0.19.0",
+    "pywebview>=4.0",
+    "websockets>=11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.3.0",
+    "pytest-asyncio",
+    "mypy>=1.3.0",
+    "ruff>=0.0.270",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

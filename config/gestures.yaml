@@ -1,0 +1,20 @@
+thresholds:
+  pinch_click: 0.05                  # Normalized distance for thumb-index pinch
+  right_click: 0.05                  # Normalized distance for thumb-middle pinch
+  fist_curl: 0.8                     # Threshold for fist (all fingers curled)
+  point_extension: 0.8               # Threshold for extended index finger
+  palm_open_spread: 1.2              # Threshold for open palm spread
+  palm_open_hold_time: 1.5           # Time in seconds to trigger pause toggle
+  swipe_velocity_threshold: 0.08      # Normalized distance per second
+  swipe_min_distance: 0.06           # Min horizontal distance to count as swipe
+  swipe_time_window: 0.3             # Time window in seconds to analyze a swipe
+
+smoothing:
+  one_euro:
+    min_cutoff: 3.0                  # Lower cutoff frequency (Hz)
+    beta: 0.07                       # Speed coefficient
+    d_cutoff: 1.0                    # Cutoff frequency for derivative
+
+state_machine:
+  stability_frames: 7                # Number of consecutive frames needed to change gesture
+  click_debounce_ms: 150             # Cooldown period for click events
