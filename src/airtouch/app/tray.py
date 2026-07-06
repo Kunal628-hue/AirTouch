@@ -127,7 +127,7 @@ class AirTouchTrayApp:
                 pass
         if self.icon is not None:
             self.icon.stop()
-        sys.exit(0)
+        os._exit(0)  # Hard exit to prevent lingering threads blocking re-launch
 
 if __name__ == "__main__":
     from airtouch.app.onboarding import check_and_run_onboarding
@@ -137,3 +137,4 @@ if __name__ == "__main__":
         app.start()
     else:
         print("Permissions checklist or onboarding not completed. Exiting.")
+        os._exit(0)  # Force-terminate so no zombie process blocks re-launch

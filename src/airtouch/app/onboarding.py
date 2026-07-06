@@ -232,6 +232,14 @@ def check_and_run_onboarding(device_index: int = 0, calibration_path: str = "con
             resizable=False
         )
         api.win = win
+        
+        def on_closing():
+            """Called when window is closed — ensure process doesn't linger."""
+            if not api.success:
+                logger.info("Onboarding window closed without completing. Terminating.")
+                os._exit(0)
+        
+        win.events.closing += on_closing
         webview.start(debug=False)
         
         # If user closed window without success
