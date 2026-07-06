@@ -1,55 +1,91 @@
-# AirTouch: In-Air Gesture Control System
+# ✋ AirTouch — Gesture Control via Webcam
 
-AirTouch is a cross-platform (macOS & Windows) desktop application that turns a standard webcam into a full input device (cursor movement, left/right clicks, dragging, scrolling, and custom gesture actions). It uses on-device computer-vision model (MediaPipe) to process video offline and with sub-50ms latency.
+AirTouch turns any standard webcam into a full input device using on-device AI hand tracking. No internet required. No special hardware needed. Just a webcam.
 
-## Project Structure
+> **macOS 12+ supported. Windows 10+ support in progress.**
 
-The project is structured as follows:
+---
 
-- **`core/`**: The core Python engine handling OpenCV camera capture, neural network landmark inference, rule-based gesture translation, input simulation (clicks, drags, keyboard shortcuts), and a local server for IPC/extensions.
-  - `core/main.py`: Entry point coordinating the pipeline loop.
-  - `core/capture/`: OpenCV frames capture and environment detection.
-  - `core/inference/`: MediaPipe Hand Landmark tracking wrapper.
-  - `core/gestures/`: Logic parsing landmarks into click/swipe/scroll actions.
-  - `core/action/`: Simulated mouse & keyboard events utilizing OS APIs.
-  - `core/api/`: REST APIs & WebSockets streaming for UI dashboard/integrations.
-  - `core/utils/`: Session Privacy Ledger, range-of-motion calibration, dynamic settings.
-- **`gui/`**: Scaffolding for the configuration UI and system tray app shell.
+## 🚀 Quick Start — Download & Run (No Python Needed)
 
-## Setup & Running
+1. Go to the [**Releases**](https://github.com/Kunal628-hue/AirTouch/releases) page
+2. Download `AirTouch.app.zip` (macOS)
+3. Unzip and move `AirTouch.app` to your **Applications** folder
+4. Double-click to launch
+5. Grant **Camera** and **Accessibility** permissions when prompted
+6. AirTouch appears in your **menu bar** — you're ready to go!
+
+> ⚠️ **First launch on macOS**: If you see *"AirTouch cannot be opened because it is from an unidentified developer"*, right-click the app → **Open** → **Open** again.
+
+---
+
+## 🖐️ Gesture Reference
+
+| Gesture | How to do it | Action |
+|---|---|---|
+| **Point** | Extend only your index finger | Move cursor |
+| **Dwell Click** | Hold index finger still for 0.8s | Left click |
+| **Pinch** | Touch thumb tip to index tip | Left click |
+| **3-Finger Right Click** | Extend index + middle + ring fingers | Right click |
+| **Fist / Drag** | Close all fingers into a fist | Pick up & drag item |
+| **Two-Finger Scroll** | Extend index + middle fingers, move hand up/down | Scroll |
+| **Swipe Right** | Swipe hand horizontally to the right | Open selected item |
+| **Pinky** | Extend only your pinky finger | Quit active app (Cmd+Q) |
+
+---
+
+## 🔧 Build from Source (Developers)
 
 ### Prerequisites
-- Python 3.9+
+- Python 3.11+
 - A working webcam
 
-### Installation
-1. Create a virtual environment:
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-### Execution
-Run the core engine:
+### Setup
 ```bash
-python -m core.main
+# 1. Clone the repo
+git clone https://github.com/Kunal628-hue/AirTouch.git
+cd AirTouch
+
+# 2. Create and activate a virtual environment
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Run the app
+python -m airtouch.app.tray
 ```
 
-## Local Event Stream (Plugin Seam)
+### Build a standalone .app
+```bash
+pip install pyinstaller
+pyinstaller --clean AirTouch.spec
+# Output: dist/AirTouch.app
+```
 
-AirTouch broadcasts all recognized gesture events in real-time to a local WebSocket server. Third-party plugins and developers can build custom automations by subscribing to this stream.
+### Run tests
+```bash
+python -m pytest tests/
+```
 
-### Server Connection
-- **Protocol**: `ws://`
-- **Host**: `127.0.0.1` (Strictly bounded; external connections are rejected for security)
-- **Port**: `8765`
+---
 
-### Event Schema
-Broadcasted messages are JSON payloads in the following format:
+## ⚙️ Configuration
+
+All settings live in the `config/` directory:
+
+| File | Purpose |
+|---|---|
+| `config/gestures.yaml` | Tune sensitivity, swipe thresholds, smoothing, debounce |
+| `config/profiles/default.yaml` | Gesture → action bindings |
+| `config/calibration.yaml` | Auto-generated on first run (your hand range) |
+
+---
+
+## 🔌 WebSocket Event Stream (For Developers)
+
+AirTouch broadcasts all gesture events in real-time on `ws://127.0.0.1:8765`:
 
 ```json
 {
@@ -60,9 +96,11 @@ Broadcasted messages are JSON payloads in the following format:
 }
 ```
 
-#### Fields
-- `event`: (string) Type of WebSocket event (always `"gesture"`).
-- `type`: (string) The recognized gesture state (`"POINT"`, `"PINCH"`, `"RIGHT_CLICK"`, `"TWO_FINGER_SCROLL"`, `"FIST"`, `"NONE"`, or custom macro names).
-- `timestamp`: (float) Epoch seconds when the frame was processed.
-- `cursor_pos`: (array of 2 ints, or `null`) Calculated [X, Y] coordinates on the display monitor.
+Use this to build custom automations, browser extensions, or integrations.
 
+---
+
+## 🛡️ Privacy
+
+- All inference runs **100% on-device** — no video, frames, or data ever leave your machine
+- Camera access is used only while AirTouch is running

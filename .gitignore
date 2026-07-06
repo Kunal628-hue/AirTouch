@@ -150,3 +150,7 @@ config/privacy_ledger.jsonl
 # Secrets / environment
 .env
 *.secret
+
+# PyInstaller build output (binaries are distributed via GitHub Releases)
+build/
+dist/
