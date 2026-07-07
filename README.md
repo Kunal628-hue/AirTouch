@@ -6,16 +6,41 @@ AirTouch turns any standard webcam into a full input device using on-device AI h
 
 ---
 
-## 🚀 Quick Start — Download & Run (No Python Needed)
+## 🚀 Run Locally (Recommended)
 
-1. Go to the [**Releases**](https://github.com/Kunal628-hue/AirTouch/releases) page
-2. Download `AirTouch.app.zip` (macOS)
-3. Unzip and move `AirTouch.app` to your **Applications** folder
-4. Double-click to launch
-5. Grant **Camera** and **Accessibility** permissions when prompted
-6. AirTouch appears in your **menu bar** — you're ready to go!
+### Prerequisites
+- **Python 3.11+** — [Download here](https://www.python.org/downloads/)
+- A working **webcam**
+- **macOS 12+** (or Windows 10+)
 
-> ⚠️ **First launch on macOS**: If you see *"AirTouch cannot be opened because it is from an unidentified developer"*, right-click the app → **Open** → **Open** again.
+### Step-by-Step Setup
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Kunal628-hue/AirTouch.git
+cd AirTouch
+
+# 2. Create a virtual environment
+python3.11 -m venv .venv
+
+# 3. Activate the virtual environment
+source .venv/bin/activate          # macOS / Linux
+# .venv\Scripts\activate           # Windows
+
+# 4. Install all dependencies
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 5. Install the package in editable mode
+pip install -e .
+
+# 6. Launch AirTouch
+python -m airtouch.app.tray
+```
+
+> 💡 **macOS Camera Permission**: On first launch, macOS will ask for camera access — click **Allow**. If the prompt doesn't appear, go to **System Settings → Privacy & Security → Camera** and enable it for Terminal.
+
+> 💡 **macOS Accessibility Permission**: AirTouch needs Accessibility access to move the cursor and click. Go to **System Settings → Privacy & Security → Accessibility** and toggle on your Terminal app.
 
 ---
 
@@ -34,39 +59,18 @@ AirTouch turns any standard webcam into a full input device using on-device AI h
 
 ---
 
-## 🔧 Build from Source (Developers)
+## 🔧 Development
 
-### Prerequisites
-- Python 3.11+
-- A working webcam
-
-### Setup
+### Run Tests
 ```bash
-# 1. Clone the repo
-git clone https://github.com/Kunal628-hue/AirTouch.git
-cd AirTouch
-
-# 2. Create and activate a virtual environment
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the app
-python -m airtouch.app.tray
+python -m pytest tests/
 ```
 
-### Build a standalone .app
+### Build a Standalone `.app` (macOS)
 ```bash
 pip install pyinstaller
 pyinstaller --clean AirTouch.spec
 # Output: dist/AirTouch.app
-```
-
-### Run tests
-```bash
-python -m pytest tests/
 ```
 
 ---
@@ -83,7 +87,7 @@ All settings live in the `config/` directory:
 
 ---
 
-## 🔌 WebSocket Event Stream (For Developers)
+## 🔌 WebSocket Event Stream
 
 AirTouch broadcasts all gesture events in real-time on `ws://127.0.0.1:8765`:
 
